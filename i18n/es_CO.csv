@@ -1,0 +1,3 @@
+"Order cancelled: the Mercado Pago preference expired and Mercado Pago has no payment for it.","Orden cancelada: la preferencia de Mercado Pago venció y Mercado Pago no registra ningún pago."
+"Mercado Pago could not be queried; order %1 is not cancelled.","No se pudo consultar a Mercado Pago; la orden %1 no se cancela."
+"Order %1 is not cancelled: Mercado Pago has an approved or in-progress payment for it.","La orden %1 no se cancela: Mercado Pago registra un pago aprobado o en curso."

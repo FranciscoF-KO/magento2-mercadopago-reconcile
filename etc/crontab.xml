@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <!-- Registers approved Mercado Pago payments for orders whose notification never arrived (opt-in, see README) -->
+        <job name="knownonline_mp_reconcile_approved" instance="KnownOnline\MercadoPagoReconcile\Cron\ReconcileApproved" method="execute">
+            <schedule>*/10 * * * *</schedule>
+        </job>
+    </group>
+    <!--
+        The AdbPayment plugin declares its native cron jobs in the group "mercadopago_adbpayment". To REPLACE them
+        (rather than duplicate them) they must be declared in THAT group with the SAME job name; declared in another
+        group they coexist with the native job and the original one, which cancels without asking Mercado Pago,
+        can still run.
+    -->
+    <group id="mercadopago_adbpayment">
+        <job name="mercadopago_cancel_checkout_pro" instance="KnownOnline\MercadoPagoReconcile\Cron\GuardedCancelCheckoutPro" method="execute">
+            <schedule>0 9 * * 1-5</schedule>
+        </job>
+        <job name="mercadopago_cancel_checkout_credits" instance="KnownOnline\MercadoPagoReconcile\Cron\GuardedCancelCheckoutCredits" method="execute">
+            <schedule>0 9 * * 1-5</schedule>
+        </job>
+    </group>
+</config>

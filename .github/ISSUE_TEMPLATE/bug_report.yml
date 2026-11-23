@@ -1,0 +1,42 @@
+name: Reportar un error
+description: Algo no funciona como dice el README
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. **No pegues tokens, credenciales ni datos de clientes.** Reemplaza los números de orden y de pago reales por otros ficticios si prefieres no compartirlos.
+  - type: input
+    id: platform
+    attributes:
+      label: Plataforma y versión
+      description: Magento Open Source o Adobe Commerce (on-premise o Cloud) y su versión
+      placeholder: "Adobe Commerce Cloud 2.4.8-p5"
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Versión del plugin mercadopago/adb-payment
+      placeholder: "1.15.7"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de este módulo
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué pasó y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registros relevantes
+      description: Líneas de `var/log/system.log` que empiezan con `[KnownOnline_MercadoPagoReconcile]` y, si aplica, la salida de `bin/magento knownonline:mp:reconcile --dry-run`
+      render: text

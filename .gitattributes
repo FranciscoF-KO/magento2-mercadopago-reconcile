@@ -1,0 +1,9 @@
+# Lo que no va en el paquete que instala Composer (git archive / dist)
+/.github          export-ignore
+/Test             export-ignore
+/phpunit.xml.dist export-ignore
+/.gitattributes   export-ignore
+/.gitignore       export-ignore
+/.editorconfig    export-ignore
+/CONTRIBUTING.md  export-ignore
+* text=auto eol=lf

@@ -1,0 +1,46 @@
+{
+    "name": "knownonline/module-mercadopago-reconcile",
+    "description": "Complemento del plugin oficial de Mercado Pago (mercadopago/adb-payment) para Magento y Adobe Commerce: registra los pagos aprobados cuyas notificaciones no llegan y evita cancelar órdenes ya pagadas.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "homepage": "https://github.com/FranciscoF-KO/magento2-mercadopago-reconcile",
+    "keywords": [
+        "magento2",
+        "adobe-commerce",
+        "mercadopago",
+        "mercado-pago",
+        "webhooks",
+        "payments",
+        "latam"
+    ],
+    "authors": [
+        {
+            "name": "Known Online",
+            "homepage": "https://www.knownonline.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/FranciscoF-KO/magento2-mercadopago-reconcile/issues",
+        "source": "https://github.com/FranciscoF-KO/magento2-mercadopago-reconcile",
+        "docs": "https://github.com/FranciscoF-KO/magento2-mercadopago-reconcile#readme"
+    },
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": "^103.0",
+        "magento/module-sales": "^103.0",
+        "mercadopago/adb-payment": "^1.15"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "KnownOnline\\MercadoPagoReconcile\\": ""
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KnownOnline\\MercadoPagoReconcile\\Test\\": "Test/"
+        }
+    }
+}
